@@ -93,6 +93,10 @@ export const productFaqs = (product) => [
     a: `${product.taste}. ${product.summary}`,
   },
   {
+    q: `What is the wholesale price of ${product.name}?`,
+    a: `Wholesale rates for ${product.name} depend on the pack size, the quantity and your delivery location. Use the Get Wholesale Price button on this page or call ${BUSINESS.phones[0].display}, and our sales team will share the current rate for your order.`,
+  },
+  {
     q: `Can I buy ${product.name} wholesale or become a dealer?`,
     a: `Yes. Retailers, wholesalers and distributors can order ${product.name} directly from the manufacturer in Raniganj, West Bengal. Apply on our dealership page or send an enquiry for bulk prices.`,
   },
@@ -130,5 +134,34 @@ export const HUB_FAQS = [
   {
     q: 'What is the difference between a dealer and a distributor?',
     a: 'A distributor usually holds stock and supplies many retailers across an area, while a dealer or retailer sells to end customers from a shop. Kamal Brand works with both: apply with details of your business and we will suggest the right arrangement.',
+  },
+];
+
+// Wholesale / bulk-order page. Answers use only facts the business has given; prices and
+// minimum quantities are not published, so buyers are asked to call for the current rate list.
+export const WHOLESALE_FAQS = [
+  {
+    q: 'What is the wholesale price of Kamal Brand namkeen?',
+    a: `Wholesale rates depend on the products you choose, the quantity and your delivery location, so we share the current rate list when you enquire. Send the wholesale enquiry form or call ${BUSINESS.phones[0].display} and our sales team will give you prices for your order.`,
+  },
+  {
+    q: 'Is there a minimum order quantity for wholesale?',
+    a: 'The order size depends on whether you are a shop, a wholesaler or a distributor, and on where you are. Tell us your expected quantity in the enquiry and our team will confirm what works for your area.',
+  },
+  {
+    q: 'Can I order different products together in one bulk order?',
+    a: 'Yes. You can mix any of our ten products and pack sizes in one enquiry, for example Jhal Chanachur 400 g with Bhujia 180 g and Salted Badam 500 g. List the products and quantities and we will quote for the full order.',
+  },
+  {
+    q: 'Do you deliver bulk namkeen orders to my city?',
+    a: `We supply bulk orders from our Raniganj factory to towns across West Bengal, including ${MAIN_CITIES}. Enquiries from other states are welcome too. Share your location and our team will confirm delivery for your area.`,
+  },
+  {
+    q: 'Can a small shop buy wholesale, or only distributors?',
+    a: 'Both. Kirana and grocery shops, sweet shops, tea stalls, canteens and caterers can buy in bulk for their own counter, while wholesalers and distributors who want to supply other shops can also apply for a dealership.',
+  },
+  {
+    q: 'How do I place a wholesale order?',
+    a: `Send the enquiry form on this page with the products, quantity and your location, or call ${BUSINESS.phones[0].display} or ${BUSINESS.phones[1].display}. Our sales team calls you back with prices and supply details, and confirms the order with you on the phone.`,
   },
 ];

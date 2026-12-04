@@ -25,7 +25,7 @@ ErrorDocument 404 /pages/404.html
   RewriteRule ^ - [L]
 
   # 4. Prerendered pages.
-  RewriteRule ^(products|dealership|hampers|contract|about|contact)$ pages/$1.html [L]
+  RewriteRule ^(products|namkeen-wholesale|dealership|hampers|contract|about|contact)$ pages/$1.html [L]
   RewriteRule ^products/([a-z0-9-]+)$ pages/products/$1.html [L]
   RewriteRule ^mixture-manufacturer-distributor$ pages/mixture-manufacturer-distributor.html [L]
   RewriteRule ^mixture-manufacturer-distributor/([a-z0-9-]+)$ pages/mixture-manufacturer-distributor/$1.html [L]

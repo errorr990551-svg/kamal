@@ -1,13 +1,13 @@
 import { SITE_URL, BUSINESS, IMG, MARKET_CITIES } from './site';
 import { PRODUCTS, getProduct } from './products';
-import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, productFaqs, cityFaqs } from './faqs';
+import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, WHOLESALE_FAQS, productFaqs, cityFaqs } from './faqs';
 import { CITIES, CITY_HUB_PATH, getCity } from './cities';
 
 const PAGES = {
   '/': {
     title: 'Namkeen Manufacturer in West Bengal | Kamal Brand, Raniganj',
     description:
-      'Kamal Brand is a namkeen manufacturer in West Bengal, making chanachur, bhujia, sev and gathiya in Raniganj and supplying wholesale buyers across Bengal.',
+      'Namkeen manufacturer in West Bengal. Buy chanachur, bhujia, sev and gathiya wholesale direct from our Raniganj factory. Call for bulk prices or a dealership.',
     name: 'Home',
     changefreq: 'weekly',
     priority: '1.0',
@@ -16,10 +16,19 @@ const PAGES = {
   '/products': {
     title: 'Namkeen Products – Chanachur, Bhujia, Sev, Gathiya | Kamal Brand',
     description:
-      'All 10 Kamal Brand namkeen: Jhal & Mitha Chanachur, Bhujia, Sev, Papdi & Phool Gathiya, Chana Dal, Fried Chura, Salted Badam and Masala Matar, with pack sizes.',
+      'Order all 10 Kamal Brand namkeen in bulk: Jhal & Mitha Chanachur, Bhujia, Sev, Gathiya, Chana Dal, Chura, Badam & Matar. See pack sizes, get wholesale prices.',
     name: 'Our Products',
     changefreq: 'weekly',
     priority: '0.9',
+  },
+  '/namkeen-wholesale': {
+    title: 'Namkeen Wholesale Supplier in West Bengal | Kamal Brand',
+    description:
+      'Buy namkeen wholesale direct from the manufacturer in Raniganj. Chanachur, bhujia, sev, gathiya & more in bulk for shops and distributors. Get the rate list.',
+    name: 'Wholesale & Bulk Orders',
+    changefreq: 'monthly',
+    priority: '0.9',
+    faqs: WHOLESALE_FAQS,
   },
   '/dealership': {
     title: 'Namkeen Distributorship in West Bengal | Kamal Brand Dealership',
@@ -193,19 +202,16 @@ export function getSeo(pathname) {
   if (route.product) {
     const p = route.product;
     meta = {
-      title: `${p.name} Namkeen – ${p.sizesText} Packs | Kamal Brand`,
-      description: `${p.name} by Kamal Brand, made with ${p.ingredients
-        .slice(0, 2)
-        .map((i) => i.replace(/\s*\(.*\)/, '').toLowerCase())
-        .join(' & ')} (${p.taste.toLowerCase()}). ${p.sizesText} packs. Wholesale & dealership from Raniganj, West Bengal.`,
+      title: `${p.name} Wholesale – ${p.sizesText} Packs | Kamal Brand`,
+      description: `Buy ${p.name} wholesale, direct from the manufacturer in Raniganj, West Bengal. ${p.taste}, ${p.sizesText} packs. Ask for the bulk price.`,
       image: abs(p.gallery[0].src),
     };
   } else if (route.city) {
     const c = route.city;
-    const where = c.km === 0 ? 'made right here in Raniganj' : `from Raniganj (${c.km} km)`;
+    const where = c.km === 0 ? 'made at our factory here' : `from Raniganj (${c.km} km)`;
     meta = {
       title: `Mixture Manufacturer in ${c.name} | Distributor & Dealership`,
-      description: `Mixture manufacturer for ${c.name}: Kamal Brand chanachur, bhujia, sev & gathiya ${where}. Distributorship & dealership open in ${c.name}.`,
+      description: `Buy chanachur mixture, bhujia & sev wholesale in ${c.name}, ${where}. Kamal Brand bulk prices and ${c.name} dealership.`,
       image: abs(IMG.og),
     };
   } else {

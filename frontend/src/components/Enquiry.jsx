@@ -8,7 +8,7 @@ import Field from './Field';
 const STORAGE_KEY = 'kamal_lead_popup_dismissed';
 const AUTO_OPEN_DELAY_MS = 25000;
 // Pages that already contain their own form: never interrupt visitors there.
-const NO_AUTO_POPUP = ['/dealership', '/contract', '/contact'];
+const NO_AUTO_POPUP = ['/dealership', '/contract', '/contact', '/namkeen-wholesale'];
 
 const EnquiryContext = createContext({ openEnquiry: () => {} });
 export const useEnquiry = () => useContext(EnquiryContext);

@@ -31,6 +31,7 @@ export const IMG = {
 export const NAV_ITEMS = [
   { path: '/', label: 'Home' },
   { path: '/products', label: 'Our Products' },
+  { path: '/namkeen-wholesale', label: 'Wholesale' },
   { path: '/dealership', label: 'Apply For Dealership' },
   { path: '/hampers', label: 'Hampers' },
   { path: '/contract', label: 'Contract Manufacturing' },

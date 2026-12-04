@@ -22,6 +22,7 @@ Keyword ideas come from what buyers and competitors in West Bengal actually list
 |---|---|---|
 | `/` Home | **namkeen manufacturer in West Bengal** | Kamal Brand namkeen, namkeen manufacturer Raniganj, Paschim Bardhaman, chanachur bhujia sev |
 | `/products` | namkeen products, chanachur bhujia sev | gathiya, chana dal namkeen, masala matar, fried chura |
+| `/namkeen-wholesale` | **namkeen wholesale supplier West Bengal** | buy namkeen in bulk, namkeen wholesale price, chanachur wholesale, bulk namkeen order, namkeen supplier for shops |
 | `/products/jhal-chanachur` | jhal chanachur | spicy chanachur, chanachur 400g, jhal muri chanachur |
 | `/products/mitha-chanachur` | mitha chanachur | sweet chanachur, meetha chanachur |
 | `/products/bhujia` | bhujia namkeen | bhujiya, besan bhujia 380g |
@@ -36,7 +37,13 @@ Keyword ideas come from what buyers and competitors in West Bengal actually list
 | `/mixture-manufacturer-distributor` | mixture manufacturer in West Bengal | mixture distributor West Bengal, chanachur supplier West Bengal |
 | `/contract` | namkeen contract manufacturing | private label namkeen, third party namkeen manufacturer |
 | `/hampers` | namkeen gift hamper | Diwali namkeen gift box, Bijoya gift, corporate gift hamper |
-| `/contact` | Kamal Brand contact | namkeen wholesale Raniganj |
+| `/contact` | Kamal Brand contact | Kamal Brand phone number, Raniganj |
+
+**Buying ("transactional") searches.** People ready to order search with words like *wholesale*, *bulk*, *price*, *buy* and *supplier*. These are covered by:
+- `/namkeen-wholesale`: the main page for bulk buyers (all 10 products with a "Get rate" button each, how to order, what to send, delivery areas, wholesale FAQs).
+- Product pages: titles are now "{Product} Wholesale – {pack sizes} Packs", each has "How to order in bulk" steps and a "What is the wholesale price of {Product}?" FAQ, e.g. *jhal chanachur wholesale*, *bhujia wholesale price*.
+- City pages: descriptions start "Buy chanachur mixture, bhujia & sev wholesale in {city}", and link to the wholesale page.
+- No prices or minimum order are published, because none have been supplied. Once real rates or a minimum order exist, add them to the wholesale page and FAQs.
 
 Note: "Bikaneri Bhujia" was removed from the site. *Bikaneri Bhujia* is a GI-tagged product of Bikaner, and the Kamal Brand catalogue describes a besan bhujia, so using that name could be misleading.
 
@@ -120,6 +127,8 @@ Correct anything that is wrong; wrong local facts hurt trust.
 - **Business hours**.
 - **Real photos** of the factory, packing line and team for the About page.
 - **Prices or MRP** per pack (enables Google *Product* rich results with price).
+- **Minimum wholesale order** and a **wholesale rate list** (or price range), to answer the most common buying question directly on `/namkeen-wholesale`.
+- A **WhatsApp number** for orders, so buyers can send their list in one tap.
 - The **catalogue PDF** (the old "Download Catalog" link pointed to a file that does not exist, so it was removed). Put the file at `frontend/public/kamal-brand-catalogue.pdf` and the link can be restored.
 
 ## 5. Ongoing

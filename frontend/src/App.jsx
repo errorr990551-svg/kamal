@@ -16,6 +16,7 @@ import AboutPage from './pages/AboutPage';
 import HampersPage from './pages/HampersPage';
 import ContractManufacturingPage from './pages/ContractManufacturingPage';
 import ContactPage from './pages/ContactPage';
+import WholesalePage from './pages/WholesalePage';
 import CityPage from './pages/CityPage';
 import CitiesHubPage from './pages/CitiesHubPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -52,6 +53,9 @@ function Shell() {
       break;
     case CITY_HUB_PATH:
       page = <CitiesHubPage />;
+      break;
+    case '/namkeen-wholesale':
+      page = <WholesalePage />;
       break;
     case '/dealership':
       page = <DealershipPage />;

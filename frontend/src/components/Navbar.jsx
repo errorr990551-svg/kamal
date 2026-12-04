@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Menu, X, Building2, Package, Info, Gift, Factory, Home, Phone } from 'lucide-react';
+import { Search, Menu, X, Building2, Package, Info, Gift, Factory, Home, Phone, Truck } from 'lucide-react';
 import { Link, useRouter } from '../router';
 import { NAV_ITEMS } from '../data/site';
 
-const ICONS = { '/': Home, '/products': Package, '/dealership': Building2, '/hampers': Gift, '/contract': Factory, '/about': Info, '/contact': Phone };
+const ICONS = { '/': Home, '/products': Package, '/namkeen-wholesale': Truck, '/dealership': Building2, '/hampers': Gift, '/contract': Factory, '/about': Info, '/contact': Phone };
 
 export default function Navbar({ searchQuery, setSearchQuery }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,7 +27,7 @@ export default function Navbar({ searchQuery, setSearchQuery }) {
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
 
-          <ul className="hidden xl:flex items-center gap-1.5 flex-1">
+          <ul className="hidden xl:flex items-center gap-1 flex-1">
             {NAV_ITEMS.map((item) => {
               const Icon = ICONS[item.path];
               const isActive = section === item.path;
@@ -35,13 +35,13 @@ export default function Navbar({ searchQuery, setSearchQuery }) {
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all uppercase whitespace-nowrap ${
+                    className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-full text-xs font-semibold tracking-normal 2xl:tracking-wide transition-all uppercase whitespace-nowrap ${
                       isActive
                         ? 'bg-amber-400 text-red-950 shadow-md ring-2 ring-amber-300 font-bold'
                         : 'bg-red-900/40 hover:bg-red-800/80 text-amber-100/90 hover:text-white border border-amber-500/20'
                     }`}
                   >
-                    <Icon size={14} className={isActive ? 'text-red-950' : 'text-amber-300'} aria-hidden="true" />
+                    <Icon size={14} className={`hidden 2xl:block ${isActive ? 'text-red-950' : 'text-amber-300'}`} aria-hidden="true" />
                     <span>{item.label}</span>
                   </Link>
                 </li>
@@ -49,7 +49,7 @@ export default function Navbar({ searchQuery, setSearchQuery }) {
             })}
           </ul>
 
-          <form role="search" className="relative w-full max-w-md xl:max-w-[13rem] ml-auto" onSubmit={(e) => e.preventDefault()}>
+          <form role="search" className="relative w-full max-w-md xl:max-w-[13rem] xl:min-w-[8.5rem] ml-auto" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="site-search" className="sr-only">
               Search products
             </label>

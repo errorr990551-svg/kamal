@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Sparkles, Award, Utensils, Building2, Factory, Gift, Flame, Leaf, PackageCheck, MapPin } from 'lucide-react';
+import { ArrowRight, Sparkles, Award, Utensils, Building2, Factory, Gift, Flame, Leaf, PackageCheck, MapPin, Truck } from 'lucide-react';
 import { Link } from '../router';
 import { PRODUCTS, productMatches } from '../data/products';
 import { GENERAL_FAQS } from '../data/faqs';
@@ -10,6 +10,13 @@ import { useEnquiry } from '../components/Enquiry';
 import MarketAreas from '../components/MarketAreas';
 
 const BUSINESS_CARDS = [
+  {
+    to: '/namkeen-wholesale',
+    icon: Truck,
+    title: 'Wholesale & Bulk Orders',
+    text: 'Buy all ten namkeen in bulk for your shop, canteen or catering, direct from our Raniganj factory.',
+    cta: 'Get the wholesale rate list',
+  },
   {
     to: '/dealership',
     icon: Building2,
@@ -188,7 +195,7 @@ export default function HomePage({ searchQuery }) {
         {/* B2B */}
         <section aria-labelledby="b2b-title" className="space-y-5">
           <h2 id="b2b-title" className="font-serif-brand text-2xl md:text-3xl font-extrabold text-white text-center drop-shadow">Grow Your Business With Kamal Brand</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BUSINESS_CARDS.map(({ to, icon: Icon, title, text, cta }) => (
               <Link key={to} to={to} className="group bg-white/95 rounded-3xl p-6 shadow-xl border-2 border-amber-500/40 hover:border-amber-500 hover:-translate-y-1 transition-all space-y-3 block">
                 <span className="w-12 h-12 rounded-full bg-red-900 text-amber-300 flex items-center justify-center">
@@ -219,8 +226,8 @@ export default function HomePage({ searchQuery }) {
             <button type="button" onClick={bulk} className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-red-950 font-bold text-sm cursor-pointer">
               Get Wholesale Prices
             </button>
-            <Link to="/contact" className="px-5 py-2.5 rounded-full border-2 border-amber-400/60 text-amber-100 hover:bg-red-900 font-bold text-sm">
-              Contact Us
+            <Link to="/namkeen-wholesale" className="px-5 py-2.5 rounded-full border-2 border-amber-400/60 text-amber-100 hover:bg-red-900 font-bold text-sm">
+              How Wholesale Ordering Works
             </Link>
           </div>
         </section>

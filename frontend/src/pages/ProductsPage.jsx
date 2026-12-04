@@ -47,7 +47,7 @@ function ProductBannerCard({ product, index }) {
               onClick={() => openEnquiry(productEnquiry(product))}
               className="px-6 sm:px-8 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-red-950 font-extrabold text-sm sm:text-base shadow-xl transition-all flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer"
             >
-              <ShoppingBag size={18} aria-hidden="true" /> Enquire Now
+              <ShoppingBag size={18} aria-hidden="true" /> Get Wholesale Price
             </button>
             <Link
               to="/dealership"
@@ -103,7 +103,11 @@ export default function ProductsPage({ searchQuery, setSearchQuery }) {
             </form>
           </div>
           <p className="text-stone-700 leading-relaxed">
-            Kamal Brand makes ten namkeen varieties in Raniganj, West Bengal, from the spicy Bengal favourite Jhal Chanachur and the sweet-savoury Mitha Chanachur to classic Bhujia, Sev, Papdi Gathiya and Phool Gathiya, plus protein-rich Chana Dal, Salted Badam and Masala Matar, and light Fried Chura. Each is made from premium besan, pulses or peanuts and fried in high-quality edible oil. Packs range from 90 g to 500 g, and every product is available for retail, wholesale and dealership orders.
+            Kamal Brand makes ten namkeen varieties in Raniganj, West Bengal, from the spicy Bengal favourite Jhal Chanachur and the sweet-savoury Mitha Chanachur to classic Bhujia, Sev, Papdi Gathiya and Phool Gathiya, plus protein-rich Chana Dal, Salted Badam and Masala Matar, and light Fried Chura. Each is made from premium besan, pulses or peanuts and fried in high-quality edible oil. Packs range from 90 g to 500 g, and every product is available for retail, wholesale and dealership orders.{' '}
+            <Link to="/namkeen-wholesale" className="font-bold text-red-900 underline underline-offset-4">
+              See how to buy wholesale
+            </Link>
+            .
           </p>
           <nav aria-label="Jump to product" className="flex flex-wrap gap-2">
             {PRODUCTS.map((p) => (

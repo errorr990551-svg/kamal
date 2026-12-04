@@ -109,6 +109,17 @@ export default function ProductDetailPage({ product }) {
             <p className="leading-relaxed">
               Buy Kamal Brand {product.name} directly from the manufacturer in Raniganj, West Bengal. We supply kirana and grocery stores, wholesalers, sweet shops, tea stalls, canteens and caterers, and we are appointing dealers and distributors.
             </p>
+            <h3 className="font-serif-brand text-lg font-bold text-amber-300 pt-2">How to order {product.name} in bulk</h3>
+            <ol className="list-decimal pl-5 space-y-1 text-sm leading-relaxed">
+              <li>Tap Get Wholesale Price, or call us, with the pack size ({product.sizesText}) and quantity you need.</li>
+              <li>Add any other Kamal Brand products you want in the same order.</li>
+              <li>Our sales team calls you back with the wholesale rate and delivery details for your town.</li>
+            </ol>
+            <p className="text-sm">
+              <Link to="/namkeen-wholesale" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
+                See all products available wholesale
+              </Link>
+            </p>
           </div>
           <div className="flex flex-col gap-3">
             <button

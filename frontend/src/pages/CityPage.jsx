@@ -233,6 +233,13 @@ export default function CityPage({ city }) {
               ))}
             </ul>
           </div>
+          <p className="text-stone-700 leading-relaxed">
+            Buying for a shop, canteen or catering order in {city.name} rather than taking a dealership? See{' '}
+            <Link to="/namkeen-wholesale" className="font-bold text-red-900 underline underline-offset-4">
+              how wholesale and bulk ordering works
+            </Link>{' '}
+            and send us your list.
+          </p>
           <p className="text-sm text-stone-500">
             Distances are approximate road distances from our Raniganj factory. Delivery timelines and order terms depend on the quantity and your exact location, so please call {BUSINESS.phones[0].display} to confirm.
           </p>
