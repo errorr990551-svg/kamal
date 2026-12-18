@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Gift, PackageCheck, Sparkles, Plus, Check, Send, Loader2, Building, PartyPopper, Heart } from 'lucide-react';
+import { Gift, PackageCheck, Sparkles, Plus, Check, Send, Loader2, Building, PartyPopper, Heart, CheckCircle2 } from 'lucide-react';
 import { PRODUCTS, getProduct } from '../data/products';
 import { submitContactForm, formatLines } from '../services/api';
 import { phoneError, emailError } from '../utils/validate';
 import Field from '../components/Field';
 import { FormSuccess, FormError } from '../components/FormStatus';
-import { PageHeader } from '../components/Common';
+import { PageHeader, FaqSection } from '../components/Common';
+import { HAMPER_FAQS } from '../data/faqs';
 import { useEnquiry } from '../components/Enquiry';
 import { Link } from '../router';
 
@@ -234,6 +235,62 @@ export default function HampersPage() {
             </div>
           </div>
         </section>
+
+        <section aria-labelledby="guide-title" className="bg-white/95 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border-2 border-amber-500/40 space-y-6">
+          <div className="space-y-2">
+            <h2 id="guide-title" className="font-serif-brand text-2xl md:text-3xl font-extrabold text-stone-900">How to Choose a Namkeen Gift Hamper</h2>
+            <p className="text-stone-700 leading-relaxed">
+              A namkeen hamper works best when it has something for everyone: one spicy snack, one mild or sweet one, and one light tea-time favourite. Here is how we suggest putting a box together for the most common occasions.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+              <h3 className="font-serif-brand font-bold text-lg text-stone-900">Diwali namkeen box</h3>
+              <p className="text-sm text-stone-700 leading-relaxed">
+                Families visit many homes during Diwali, and a box of namkeen is a welcome change from sweets. Combine a crunchy classic like{' '}
+                <Link to="/products/bhujia" className="font-semibold text-red-900 underline underline-offset-2">Bhujia</Link> or{' '}
+                <Link to="/products/sev" className="font-semibold text-red-900 underline underline-offset-2">Sev</Link> with a light{' '}
+                <Link to="/products/phool-gathiya" className="font-semibold text-red-900 underline underline-offset-2">Phool Gathiya</Link> and a filling{' '}
+                <Link to="/products/chana-dal" className="font-semibold text-red-900 underline underline-offset-2">Chana Dal</Link>.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+              <h3 className="font-serif-brand font-bold text-lg text-stone-900">Corporate gift hamper</h3>
+              <p className="text-sm text-stone-700 leading-relaxed">
+                When you gift a whole team or your dealers, include both tastes:{' '}
+                <Link to="/products/jhal-chanachur" className="font-semibold text-red-900 underline underline-offset-2">Jhal Chanachur</Link> for those who like spice and{' '}
+                <Link to="/products/mitha-chanachur" className="font-semibold text-red-900 underline underline-offset-2">Mitha Chanachur</Link> for those who do not. Add Bhujia and Gathiya so the box feels generous.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+              <h3 className="font-serif-brand font-bold text-lg text-stone-900">Bijoya and Durga Puja box</h3>
+              <p className="text-sm text-stone-700 leading-relaxed">
+                In Bengal, Bijoya visits call for a plate of namkeen next to the sweets. Pair Jhal Chanachur with{' '}
+                <Link to="/products/fried-chura" className="font-semibold text-red-900 underline underline-offset-2">Fried Chura</Link> and{' '}
+                <Link to="/products/papdi-gathiya" className="font-semibold text-red-900 underline underline-offset-2">Papdi Gathiya</Link> for a box that feels local.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-3">
+            <h3 className="font-serif-brand font-bold text-xl text-stone-900">Planning a bulk hamper order</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-stone-700">
+              {[
+                'Count everyone you are gifting: staff, clients, dealers and family.',
+                'Choose a mix of spicy and mild namkeen, or start from a ready hamper above.',
+                'Pick a box size, and tick Family Pack if you want larger packs inside.',
+                'Note the date you need the hampers by and where they should go.',
+                'Add any message card or custom box request in the Notes box.',
+                'Send the form. Our team calls you with options and a quote.',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2">
+                  <CheckCircle2 size={16} className="text-amber-600 shrink-0 mt-0.5" aria-hidden="true" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <FaqSection faqs={HAMPER_FAQS} title="Namkeen Gift Hampers: FAQs" />
       </div>
     </div>
   );

@@ -1,8 +1,9 @@
 import { SITE_URL, BUSINESS, IMG, MARKET_CITIES } from './site';
 import { PRODUCTS, getProduct } from './products';
-import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, WHOLESALE_FAQS, productFaqs, cityFaqs } from './faqs';
+import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, WHOLESALE_FAQS, HAMPER_FAQS, productFaqs, cityFaqs } from './faqs';
 import { CITIES, CITY_HUB_PATH, getCity } from './cities';
 import { CHURA, CHURA_CITIES, CHURA_HUB_PATH, CHURA_HUB_FAQS, getChuraCity, churaCityFaqs } from './friedChura';
+import { CHANACHUR_PATH, CHANACHUR_FAQS, JHAL } from './chanachur';
 
 const PAGES = {
   '/': {
@@ -32,7 +33,7 @@ const PAGES = {
     faqs: WHOLESALE_FAQS,
   },
   '/dealership': {
-    title: 'Namkeen Distributorship in West Bengal | Kamal Brand Dealership',
+    title: 'Namkeen Distributor & Dealership in West Bengal | Kamal Brand',
     description:
       'Apply for a Kamal Brand namkeen distributorship in West Bengal, from Asansol and Durgapur to Kolkata and Siliguri. Fast-moving chanachur, bhujia and sev.',
     name: 'Apply For Dealership',
@@ -57,13 +58,23 @@ const PAGES = {
     priority: '0.9',
     faqs: CHURA_HUB_FAQS,
   },
-  '/hampers': {
-    title: 'Namkeen Gift Hampers for Diwali, Bijoya & Corporate Gifting | Kamal Brand',
+  [CHANACHUR_PATH]: {
+    title: 'Chanachur Manufacturer in West Bengal | Kamal Brand',
     description:
-      'Order namkeen gift hampers from Kamal Brand for Diwali, Bijoya, weddings and corporate gifting. Choose chanachur, bhujia, gathiya and more, in any quantity.',
+      'Chanachur manufacturer in Raniganj, West Bengal. Buy Jhal and Mitha Chanachur wholesale in 400 g and 200 g packs, direct from the factory. Get the bulk price.',
+    name: 'Chanachur Manufacturer',
+    changefreq: 'monthly',
+    priority: '0.9',
+    faqs: CHANACHUR_FAQS,
+  },
+  '/hampers': {
+    title: 'Namkeen Gift Hampers for Diwali & Corporate Gifting',
+    description:
+      'Namkeen gift hampers and Diwali namkeen boxes for families, employees and clients. Pick a ready hamper or build your own, in bulk. Get a quote from Kamal Brand.',
     name: 'Hampers',
     changefreq: 'monthly',
     priority: '0.8',
+    faqs: HAMPER_FAQS,
   },
   '/contract': {
     title: 'Namkeen Contract Manufacturing & Private Label | Kamal Brand',
@@ -242,7 +253,8 @@ export function getSeo(pathname) {
       image: abs(CHURA.gallery[0].src),
     };
   } else {
-    meta = { ...PAGES[route.key], image: abs(route.key === CHURA_HUB_PATH ? CHURA.gallery[0].src : IMG.og) };
+    const pageImage = route.key === CHURA_HUB_PATH ? CHURA.gallery[0].src : route.key === CHANACHUR_PATH ? JHAL.gallery[0].src : IMG.og;
+    meta = { ...PAGES[route.key], image: abs(pageImage) };
   }
 
   const crumbs = getBreadcrumbs(route);

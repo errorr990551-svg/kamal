@@ -21,9 +21,11 @@ import CityPage from './pages/CityPage';
 import CitiesHubPage from './pages/CitiesHubPage';
 import FriedChuraHubPage from './pages/FriedChuraHubPage';
 import FriedChuraCityPage from './pages/FriedChuraCityPage';
+import ChanachurPage from './pages/ChanachurPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { CITY_HUB_PATH } from './data/cities';
 import { CHURA_HUB_PATH } from './data/friedChura';
+import { CHANACHUR_PATH } from './data/chanachur';
 
 function Shell() {
   const { path, navigate } = useRouter();
@@ -59,6 +61,9 @@ function Shell() {
       break;
     case CHURA_HUB_PATH:
       page = <FriedChuraHubPage />;
+      break;
+    case CHANACHUR_PATH:
+      page = <ChanachurPage />;
       break;
     case CITY_HUB_PATH:
       page = <CitiesHubPage />;

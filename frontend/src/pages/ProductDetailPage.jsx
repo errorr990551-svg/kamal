@@ -119,6 +119,14 @@ export default function ProductDetailPage({ product }) {
               <Link to="/namkeen-wholesale" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
                 See all products available wholesale
               </Link>
+              {(product.slug === 'jhal-chanachur' || product.slug === 'mitha-chanachur') && (
+                <>
+                  {' · '}
+                  <Link to="/chanachur-manufacturer" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
+                    Jhal and Mitha Chanachur wholesale
+                  </Link>
+                </>
+              )}
               {product.slug === 'fried-chura' && (
                 <>
                   {' · '}

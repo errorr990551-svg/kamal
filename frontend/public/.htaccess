@@ -12,6 +12,14 @@ ErrorDocument 404 /pages/404.html
   RewriteEngine On
   RewriteBase /
 
+  # 0. One address for every page: send http:// and www. visitors to https://kamalsnamkeen.in
+  #    with a permanent (301) redirect, so Google stops listing the http:// copy separately.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://kamalsnamkeen.in%{REQUEST_URI} [R=301,L,NE]
+
   # 1. Never rewrite the deploy extractor or the PHP contact API.
   RewriteRule ^deploy_extract\.php$ - [L]
   RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
@@ -31,6 +39,7 @@ ErrorDocument 404 /pages/404.html
   RewriteRule ^mixture-manufacturer-distributor/([a-z0-9-]+)$ pages/mixture-manufacturer-distributor/$1.html [L]
   RewriteRule ^fried-chura-manufacturer$ pages/fried-chura-manufacturer.html [L]
   RewriteRule ^fried-chura-manufacturer/([a-z0-9-]+)$ pages/fried-chura-manufacturer/$1.html [L]
+  RewriteRule ^chanachur-manufacturer$ pages/chanachur-manufacturer.html [L]
 
   # 5. Anything else that is not a real directory: 404 (served from /pages/404.html).
   RewriteCond %{REQUEST_FILENAME} !-d

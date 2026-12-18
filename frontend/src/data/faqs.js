@@ -93,8 +93,12 @@ export const productFaqs = (product) => [
     a: `${product.taste}. ${product.summary}`,
   },
   {
-    q: `What is the wholesale price of ${product.name}?`,
-    a: `Wholesale rates for ${product.name} depend on the pack size, the quantity and your delivery location. Use the Get Wholesale Price button on this page or call ${BUSINESS.phones[0].display}, and our sales team will share the current rate for your order.`,
+    q: `What is the wholesale price of ${product.name} per kg?`,
+    a: `We do not publish a fixed price per kg or per pack, because the wholesale rate for ${product.name} depends on the pack size, the quantity and your delivery location. Use the Get Wholesale Price button on this page or call ${BUSINESS.phones[0].display}, and our sales team will share the current rate for your order.`,
+  },
+  {
+    q: `Can I get ${product.name} in a bigger pack, such as 1 kg?`,
+    a: `Our standard ${product.name} packs are ${product.sizesText}. If you need a larger pack or a different size for your shop or business, mention it in your enquiry and our team will tell you what is available.`,
   },
   {
     q: `Can I buy ${product.name} wholesale or become a dealer?`,
@@ -163,5 +167,34 @@ export const WHOLESALE_FAQS = [
   {
     q: 'How do I place a wholesale order?',
     a: `Send the enquiry form on this page with the products, quantity and your location, or call ${BUSINESS.phones[0].display} or ${BUSINESS.phones[1].display}. Our sales team calls you back with prices and supply details, and confirms the order with you on the phone.`,
+  },
+];
+
+// Hampers page. Prices, lead times and delivery areas are not stated as facts: buyers are asked
+// to share their quantity and date so the team can confirm.
+export const HAMPER_FAQS = [
+  {
+    q: 'What is a good namkeen gift hamper for Diwali or corporate gifting?',
+    a: 'A good namkeen hamper mixes spicy and mild snacks so every person finds something they like. For Diwali, our Classic Namkeen Box puts together Bhujia, Sev, Phool Gathiya and Chana Dal. For employees, clients and dealers, the Corporate Gift Hamper combines Jhal and Mitha Chanachur, Bhujia, Papdi and Phool Gathiya and Sev. For Bijoya and Durga Puja, the Bengali Festive Hamper adds Fried Chura.',
+  },
+  {
+    q: 'Can I order namkeen hampers in bulk for my company?',
+    a: 'Yes. Companies order hampers for employees, clients and dealers. Tell us how many hampers you need, the box size and the date you need them by, using the custom hamper form, and our team will call you with options and a quote.',
+  },
+  {
+    q: 'How much does a namkeen gift hamper cost?',
+    a: `The price depends on the products, pack sizes, box type and the number of hampers. Send an enquiry or call ${BUSINESS.phones[0].display} and we will give you a quote for your order.`,
+  },
+  {
+    q: 'Can I choose which namkeen go into the hamper?',
+    a: 'Yes. Pick any of our ten products in the Build a Custom Hamper section, choose a box size and tell us the quantity. You can also start from one of our ready hampers and ask us to swap items.',
+  },
+  {
+    q: 'Can you add our company name or a message card?',
+    a: 'Write what you need in the Notes box of the hamper form, for example a message card or a custom box. Our team will discuss what is possible for your quantity when they call you.',
+  },
+  {
+    q: 'When should I order Diwali or Bijoya hampers?',
+    a: 'Send your enquiry as early as you can, with the date you need the hampers. An early enquiry gives our team time to confirm your quantity and delivery date.',
   },
 ];
