@@ -6,6 +6,7 @@ import { BUSINESS } from '../data/site';
 import { CITIES, CITY_HUB_PATH, getCity } from '../data/cities';
 import { cityFaqs } from '../data/faqs';
 import { useEnquiry } from '../components/Enquiry';
+import { getChuraCity } from '../data/friedChura';
 import { FaqSection } from '../components/Common';
 
 const card = 'bg-white/95 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border-2 border-amber-500/40';
@@ -239,6 +240,15 @@ export default function CityPage({ city }) {
               how wholesale and bulk ordering works
             </Link>{' '}
             and send us your list.
+            {getChuraCity(city.slug) && (
+              <>
+                {' '}Looking only for chire bhaja? See{' '}
+                <Link to={getChuraCity(city.slug).path} className="font-bold text-red-900 underline underline-offset-4">
+                  Fried Chura Manufacturer in {city.name}
+                </Link>
+                .
+              </>
+            )}
           </p>
           <p className="text-sm text-stone-500">
             Distances are approximate road distances from our Raniganj factory. Delivery timelines and order terms depend on the quantity and your exact location, so please call {BUSINESS.phones[0].display} to confirm.

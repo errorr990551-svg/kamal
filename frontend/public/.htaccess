@@ -29,6 +29,8 @@ ErrorDocument 404 /pages/404.html
   RewriteRule ^products/([a-z0-9-]+)$ pages/products/$1.html [L]
   RewriteRule ^mixture-manufacturer-distributor$ pages/mixture-manufacturer-distributor.html [L]
   RewriteRule ^mixture-manufacturer-distributor/([a-z0-9-]+)$ pages/mixture-manufacturer-distributor/$1.html [L]
+  RewriteRule ^fried-chura-manufacturer$ pages/fried-chura-manufacturer.html [L]
+  RewriteRule ^fried-chura-manufacturer/([a-z0-9-]+)$ pages/fried-chura-manufacturer/$1.html [L]
 
   # 5. Anything else that is not a real directory: 404 (served from /pages/404.html).
   RewriteCond %{REQUEST_FILENAME} !-d

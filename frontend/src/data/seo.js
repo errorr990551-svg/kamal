@@ -2,6 +2,7 @@ import { SITE_URL, BUSINESS, IMG, MARKET_CITIES } from './site';
 import { PRODUCTS, getProduct } from './products';
 import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, WHOLESALE_FAQS, productFaqs, cityFaqs } from './faqs';
 import { CITIES, CITY_HUB_PATH, getCity } from './cities';
+import { CHURA, CHURA_CITIES, CHURA_HUB_PATH, CHURA_HUB_FAQS, getChuraCity, churaCityFaqs } from './friedChura';
 
 const PAGES = {
   '/': {
@@ -47,6 +48,15 @@ const PAGES = {
     priority: '0.9',
     faqs: HUB_FAQS,
   },
+  [CHURA_HUB_PATH]: {
+    title: 'Fried Chura Manufacturer in West Bengal | Kamal Brand',
+    description:
+      'Fried chura (chire bhaja) manufacturer in Raniganj, West Bengal. Buy sealed 200 g packs wholesale, direct from the factory, in 27 cities. Get the bulk price.',
+    name: 'Fried Chura Manufacturer',
+    changefreq: 'monthly',
+    priority: '0.9',
+    faqs: CHURA_HUB_FAQS,
+  },
   '/hampers': {
     title: 'Namkeen Gift Hampers for Diwali, Bijoya & Corporate Gifting | Kamal Brand',
     description:
@@ -83,7 +93,7 @@ const PAGES = {
 };
 
 export const STATIC_PATHS = Object.keys(PAGES);
-export const ALL_PATHS = [...STATIC_PATHS, ...PRODUCTS.map((p) => p.path), ...CITIES.map((c) => c.path)];
+export const ALL_PATHS = [...STATIC_PATHS, ...PRODUCTS.map((p) => p.path), ...CITIES.map((c) => c.path), ...CHURA_CITIES.map((c) => c.path)];
 
 export function normalizePath(pathname = '/') {
   let p = pathname.split('?')[0].split('#')[0].toLowerCase();
@@ -99,6 +109,8 @@ export function resolveRoute(pathname) {
   if (m && getProduct(m[1])) return { key: '/products/:slug', path, product: getProduct(m[1]) };
   const c = path.startsWith(CITY_HUB_PATH + '/') && getCity(path.slice(CITY_HUB_PATH.length + 1));
   if (c) return { key: '/city/:slug', path, city: c };
+  const fc = path.startsWith(CHURA_HUB_PATH + '/') && getChuraCity(path.slice(CHURA_HUB_PATH.length + 1));
+  if (fc) return { key: '/fried-chura/:slug', path, churaCity: fc };
   return { key: '404', path };
 }
 
@@ -176,6 +188,13 @@ export function getBreadcrumbs(route) {
       { name: route.city.name, path: route.city.path },
     ];
   }
+  if (route.churaCity) {
+    return [
+      { name: 'Home', path: '/' },
+      { name: PAGES[CHURA_HUB_PATH].name, path: CHURA_HUB_PATH },
+      { name: route.churaCity.name, path: route.churaCity.path },
+    ];
+  }
   return [
     { name: 'Home', path: '/' },
     { name: PAGES[route.key].name, path: route.key },
@@ -214,14 +233,28 @@ export function getSeo(pathname) {
       description: `Buy chanachur mixture, bhujia & sev wholesale in ${c.name}, ${where}. Kamal Brand bulk prices and ${c.name} dealership.`,
       image: abs(IMG.og),
     };
+  } else if (route.churaCity) {
+    const c = route.churaCity;
+    const where = c.km === 0 ? 'made at our factory here' : c.km ? `from Raniganj (${c.km} km)` : 'from our Raniganj factory';
+    meta = {
+      title: `Fried Chura Manufacturer in ${c.name} | Kamal Brand`,
+      description: `Fried chura (chire bhaja) manufacturer supplying ${c.name}, ${where}. Sealed 200 g packs for shops and distributors. Get the wholesale price.`,
+      image: abs(CHURA.gallery[0].src),
+    };
   } else {
-    meta = { ...PAGES[route.key], image: abs(IMG.og) };
+    meta = { ...PAGES[route.key], image: abs(route.key === CHURA_HUB_PATH ? CHURA.gallery[0].src : IMG.og) };
   }
 
   const crumbs = getBreadcrumbs(route);
   if (crumbs.length) graph.push(breadcrumbs(crumbs));
 
-  const faqs = route.product ? productFaqs(route.product) : route.city ? cityFaqs(route.city) : PAGES[route.key].faqs;
+  const faqs = route.product
+    ? productFaqs(route.product)
+    : route.city
+      ? cityFaqs(route.city)
+      : route.churaCity
+        ? churaCityFaqs(route.churaCity)
+        : PAGES[route.key].faqs;
   if (faqs) graph.push(faqPage(faqs));
 
   if (route.key === '/products') {
@@ -255,6 +288,31 @@ export function getSeo(pathname) {
         name: 'Kamal Brand mixture and namkeen',
         itemListElement: PRODUCTS.map((p) => ({ '@type': 'Product', name: `Kamal Brand ${p.name}`, url: SITE_URL + p.path, image: abs(p.gallery[0].src) })),
       },
+    });
+  }
+
+  if (route.churaCity) {
+    const c = route.churaCity;
+    graph.push({
+      '@type': 'Service',
+      name: `Fried chura manufacturing and wholesale supply in ${c.name}`,
+      serviceType: 'Fried chura (chire bhaja) manufacturer and wholesale supplier',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: {
+        '@type': 'City',
+        name: c.name,
+        ...(c.alt.length ? { alternateName: c.alt } : {}),
+        containedInPlace: { '@type': 'AdministrativeArea', name: `${c.district} district, West Bengal` },
+      },
+      offers: { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Kamal Brand Fried Chura 200 g', url: SITE_URL + CHURA.path, image: abs(CHURA.gallery[0].src) } },
+    });
+  }
+
+  if (route.key === CHURA_HUB_PATH) {
+    graph.push({
+      '@type': 'ItemList',
+      name: 'Kamal Brand fried chura supply by city',
+      itemListElement: CHURA_CITIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE_URL + c.path, name: `Fried Chura Manufacturer in ${c.name}` })),
     });
   }
 
@@ -306,6 +364,14 @@ export function sitemapEntries() {
     }),
   );
   CITIES.forEach((c) =>
+    entries.push({
+      loc: SITE_URL + c.path,
+      changefreq: 'monthly',
+      priority: '0.8',
+      images: [],
+    }),
+  );
+  CHURA_CITIES.forEach((c) =>
     entries.push({
       loc: SITE_URL + c.path,
       changefreq: 'monthly',

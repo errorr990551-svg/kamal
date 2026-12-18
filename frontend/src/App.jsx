@@ -19,8 +19,11 @@ import ContactPage from './pages/ContactPage';
 import WholesalePage from './pages/WholesalePage';
 import CityPage from './pages/CityPage';
 import CitiesHubPage from './pages/CitiesHubPage';
+import FriedChuraHubPage from './pages/FriedChuraHubPage';
+import FriedChuraCityPage from './pages/FriedChuraCityPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { CITY_HUB_PATH } from './data/cities';
+import { CHURA_HUB_PATH } from './data/friedChura';
 
 function Shell() {
   const { path, navigate } = useRouter();
@@ -50,6 +53,12 @@ function Shell() {
       break;
     case '/city/:slug':
       page = <CityPage key={route.city.slug} city={route.city} />;
+      break;
+    case '/fried-chura/:slug':
+      page = <FriedChuraCityPage key={route.churaCity.slug} city={route.churaCity} />;
+      break;
+    case CHURA_HUB_PATH:
+      page = <FriedChuraHubPage />;
       break;
     case CITY_HUB_PATH:
       page = <CitiesHubPage />;

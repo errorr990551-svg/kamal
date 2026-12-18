@@ -119,6 +119,14 @@ export default function ProductDetailPage({ product }) {
               <Link to="/namkeen-wholesale" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
                 See all products available wholesale
               </Link>
+              {product.slug === 'fried-chura' && (
+                <>
+                  {' · '}
+                  <Link to="/fried-chura-manufacturer" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
+                    Fried Chura supply in your city
+                  </Link>
+                </>
+              )}
             </p>
           </div>
           <div className="flex flex-col gap-3">
