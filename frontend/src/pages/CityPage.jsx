@@ -7,6 +7,7 @@ import { CITIES, CITY_HUB_PATH, getCity } from '../data/cities';
 import { cityFaqs } from '../data/faqs';
 import { useEnquiry } from '../components/Enquiry';
 import { getChuraCity } from '../data/friedChura';
+import { getMithaCity } from '../data/mithaChanachur';
 import { FaqSection } from '../components/Common';
 
 const card = 'bg-white/95 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border-2 border-amber-500/40';
@@ -245,6 +246,15 @@ export default function CityPage({ city }) {
                 {' '}Looking only for chire bhaja? See{' '}
                 <Link to={getChuraCity(city.slug).path} className="font-bold text-red-900 underline underline-offset-4">
                   Fried Chura Manufacturer in {city.name}
+                </Link>
+                .
+              </>
+            )}
+            {getMithaCity(city.slug) && (
+              <>
+                {' '}Want only the sweet mixture? See{' '}
+                <Link to={getMithaCity(city.slug).path} className="font-bold text-red-900 underline underline-offset-4">
+                  Mitha Chanachur Manufacturer in {city.name}
                 </Link>
                 .
               </>

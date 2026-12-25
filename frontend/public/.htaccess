@@ -40,6 +40,8 @@ ErrorDocument 404 /pages/404.html
   RewriteRule ^fried-chura-manufacturer$ pages/fried-chura-manufacturer.html [L]
   RewriteRule ^fried-chura-manufacturer/([a-z0-9-]+)$ pages/fried-chura-manufacturer/$1.html [L]
   RewriteRule ^chanachur-manufacturer$ pages/chanachur-manufacturer.html [L]
+  RewriteRule ^mitha-chanachur-manufacturer/([a-z0-9-]+)$ pages/mitha-chanachur-manufacturer/$1.html [L]
+  RewriteRule ^mitha-chanachur-manufacturer$ /chanachur-manufacturer [R=301,L]
 
   # 5. Anything else that is not a real directory: 404 (served from /pages/404.html).
   RewriteCond %{REQUEST_FILENAME} !-d

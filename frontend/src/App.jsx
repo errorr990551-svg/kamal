@@ -22,6 +22,7 @@ import CitiesHubPage from './pages/CitiesHubPage';
 import FriedChuraHubPage from './pages/FriedChuraHubPage';
 import FriedChuraCityPage from './pages/FriedChuraCityPage';
 import ChanachurPage from './pages/ChanachurPage';
+import MithaChanachurCityPage from './pages/MithaChanachurCityPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { CITY_HUB_PATH } from './data/cities';
 import { CHURA_HUB_PATH } from './data/friedChura';
@@ -58,6 +59,9 @@ function Shell() {
       break;
     case '/fried-chura/:slug':
       page = <FriedChuraCityPage key={route.churaCity.slug} city={route.churaCity} />;
+      break;
+    case '/mitha-chanachur/:slug':
+      page = <MithaChanachurCityPage key={route.mithaCity.slug} city={route.mithaCity} />;
       break;
     case CHURA_HUB_PATH:
       page = <FriedChuraHubPage />;

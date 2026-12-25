@@ -127,6 +127,14 @@ export default function ProductDetailPage({ product }) {
                   </Link>
                 </>
               )}
+              {product.slug === 'mitha-chanachur' && (
+                <>
+                  {' · '}
+                  <Link to="/chanachur-manufacturer#mitha-cities" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
+                    Mitha Chanachur supply in your city
+                  </Link>
+                </>
+              )}
               {product.slug === 'fried-chura' && (
                 <>
                   {' · '}

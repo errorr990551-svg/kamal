@@ -4,6 +4,7 @@ import { GENERAL_FAQS, DEALER_FAQS, CONTRACT_FAQS, HUB_FAQS, WHOLESALE_FAQS, HAM
 import { CITIES, CITY_HUB_PATH, getCity } from './cities';
 import { CHURA, CHURA_CITIES, CHURA_HUB_PATH, CHURA_HUB_FAQS, getChuraCity, churaCityFaqs } from './friedChura';
 import { CHANACHUR_PATH, CHANACHUR_FAQS, JHAL } from './chanachur';
+import { MITHA, MITHA_CITIES, MITHA_CITY_BASE, getMithaCity, mithaCityFaqs } from './mithaChanachur';
 
 const PAGES = {
   '/': {
@@ -104,7 +105,7 @@ const PAGES = {
 };
 
 export const STATIC_PATHS = Object.keys(PAGES);
-export const ALL_PATHS = [...STATIC_PATHS, ...PRODUCTS.map((p) => p.path), ...CITIES.map((c) => c.path), ...CHURA_CITIES.map((c) => c.path)];
+export const ALL_PATHS = [...STATIC_PATHS, ...PRODUCTS.map((p) => p.path), ...CITIES.map((c) => c.path), ...CHURA_CITIES.map((c) => c.path), ...MITHA_CITIES.map((c) => c.path)];
 
 export function normalizePath(pathname = '/') {
   let p = pathname.split('?')[0].split('#')[0].toLowerCase();
@@ -122,6 +123,8 @@ export function resolveRoute(pathname) {
   if (c) return { key: '/city/:slug', path, city: c };
   const fc = path.startsWith(CHURA_HUB_PATH + '/') && getChuraCity(path.slice(CHURA_HUB_PATH.length + 1));
   if (fc) return { key: '/fried-chura/:slug', path, churaCity: fc };
+  const mc = path.startsWith(MITHA_CITY_BASE + '/') && getMithaCity(path.slice(MITHA_CITY_BASE.length + 1));
+  if (mc) return { key: '/mitha-chanachur/:slug', path, mithaCity: mc };
   return { key: '404', path };
 }
 
@@ -206,6 +209,13 @@ export function getBreadcrumbs(route) {
       { name: route.churaCity.name, path: route.churaCity.path },
     ];
   }
+  if (route.mithaCity) {
+    return [
+      { name: 'Home', path: '/' },
+      { name: PAGES[CHANACHUR_PATH].name, path: CHANACHUR_PATH },
+      { name: `Mitha Chanachur in ${route.mithaCity.name}`, path: route.mithaCity.path },
+    ];
+  }
   return [
     { name: 'Home', path: '/' },
     { name: PAGES[route.key].name, path: route.key },
@@ -252,6 +262,14 @@ export function getSeo(pathname) {
       description: `Fried chura (chire bhaja) manufacturer supplying ${c.name}, ${where}. Sealed 200 g packs for shops and distributors. Get the wholesale price.`,
       image: abs(CHURA.gallery[0].src),
     };
+  } else if (route.mithaCity) {
+    const c = route.mithaCity;
+    const where = c.km === 0 ? 'made at our factory here' : `from Raniganj (${c.km} km)`;
+    meta = {
+      title: `Mitha Chanachur Manufacturer in ${c.name} | Kamal Brand`,
+      description: `Mitha (sweet) chanachur manufacturer supplying ${c.name}, ${where}. 400 g & 200 g packs for shops and distributors. Get the wholesale price.`,
+      image: abs(MITHA.gallery[0].src),
+    };
   } else {
     const pageImage = route.key === CHURA_HUB_PATH ? CHURA.gallery[0].src : route.key === CHANACHUR_PATH ? JHAL.gallery[0].src : IMG.og;
     meta = { ...PAGES[route.key], image: abs(pageImage) };
@@ -266,7 +284,9 @@ export function getSeo(pathname) {
       ? cityFaqs(route.city)
       : route.churaCity
         ? churaCityFaqs(route.churaCity)
-        : PAGES[route.key].faqs;
+        : route.mithaCity
+          ? mithaCityFaqs(route.mithaCity)
+          : PAGES[route.key].faqs;
   if (faqs) graph.push(faqPage(faqs));
 
   if (route.key === '/products') {
@@ -317,6 +337,23 @@ export function getSeo(pathname) {
         containedInPlace: { '@type': 'AdministrativeArea', name: `${c.district} district, West Bengal` },
       },
       offers: { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Kamal Brand Fried Chura 200 g', url: SITE_URL + CHURA.path, image: abs(CHURA.gallery[0].src) } },
+    });
+  }
+
+  if (route.mithaCity) {
+    const c = route.mithaCity;
+    graph.push({
+      '@type': 'Service',
+      name: `Mitha Chanachur manufacturing and wholesale supply in ${c.name}`,
+      serviceType: 'Mitha (sweet) chanachur manufacturer and wholesale supplier',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: {
+        '@type': 'City',
+        name: c.name,
+        ...(c.alt.length ? { alternateName: c.alt } : {}),
+        containedInPlace: { '@type': 'AdministrativeArea', name: `${c.district} district, West Bengal` },
+      },
+      offers: { '@type': 'Offer', itemOffered: { '@type': 'Product', name: 'Kamal Brand Mitha Chanachur', url: SITE_URL + MITHA.path, image: abs(MITHA.gallery[0].src) } },
     });
   }
 
@@ -384,6 +421,14 @@ export function sitemapEntries() {
     }),
   );
   CHURA_CITIES.forEach((c) =>
+    entries.push({
+      loc: SITE_URL + c.path,
+      changefreq: 'monthly',
+      priority: '0.8',
+      images: [],
+    }),
+  );
+  MITHA_CITIES.forEach((c) =>
     entries.push({
       loc: SITE_URL + c.path,
       changefreq: 'monthly',

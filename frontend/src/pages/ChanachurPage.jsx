@@ -5,6 +5,7 @@ import { BUSINESS } from '../data/site';
 import { CITIES, CITY_HUB_PATH, CITY_REGIONS } from '../data/cities';
 import { CHURA_HUB_PATH } from '../data/friedChura';
 import { JHAL, MITHA, CHANACHUR_FAQS, chanachurEnquiry } from '../data/chanachur';
+import { MITHA_CITIES, MITHA_REGIONS } from '../data/mithaChanachur';
 import { useEnquiry } from '../components/Enquiry';
 import { FaqSection } from '../components/Common';
 
@@ -229,6 +230,34 @@ export default function ChanachurPage() {
               </Link>
             </li>
           </ul>
+        </section>
+
+        {/* Mitha Chanachur by city */}
+        <section id="mitha-cities" aria-labelledby="mitha-cities-title" className={`${card} space-y-6 scroll-mt-24`}>
+          <div className="space-y-2">
+            <h2 id="mitha-cities-title" className={h2}>
+              Mitha Chanachur Manufacturer for Your City
+            </h2>
+            <p className="text-stone-700 leading-relaxed">
+              We supply sweet Mitha Chanachur to {MITHA_CITIES.length} of the biggest towns in West Bengal. Each page shows who buys it in that city, its busy seasons and the route from our Raniganj factory.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {MITHA_REGIONS.map((region) => (
+              <div key={region} className="space-y-2">
+                <h3 className="font-serif-brand font-bold text-lg text-red-900">{region.replace('Birbhum, ', '')}</h3>
+                <ul className="space-y-0.5">
+                  {MITHA_CITIES.filter((c) => c.region === region).map((c) => (
+                    <li key={c.slug}>
+                      <Link to={c.path} className="inline-flex items-center gap-1.5 py-1.5 text-sm text-stone-700 hover:text-red-900 hover:underline">
+                        <MapPin size={14} className="text-red-800 shrink-0" aria-hidden="true" /> Mitha Chanachur in {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Cities */}
